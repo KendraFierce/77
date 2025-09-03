@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Immersive Lottie Alien on Ground</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: url('https://storage.googleapis.com/glide-prod.appspot.com/uploads-v2/n9Cajf1I8WqZMCAGFAN3/pub/d0PZFYM7tMSEPzwWCK63.png') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    #animationWrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1.2); /* overall bigger */
+      width: 120%;
+      max-width: 1080px;
+      height: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      will-change: transform;
+    }
+
+    dotlottie-wc {
+      width: 100%;
+      height: 100%;
+      max-height: 100vh;
+      object-fit: contain; 
+    }
+  </style>
+</head>
+<body>
+  <div id="animationWrapper">
+    <dotlottie-wc src="https://lottie.host/b8e1e197-d947-4016-a378-a2942bdb2e0d/MR7OGpLCmG.lottie" autoplay loop speed="1"></dotlottie-wc>
+  </div>
+
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+  <script>
+    const wrapper = document.getElementById('animationWrapper');
+
+    function updateTransform(mouseX, mouseY) {
+      // Map mouseY to vertical movement
+      const verticalOffset = (mouseY / window.innerHeight - 0.5) * 40; // more vertical movement
+      const scaleFactor = 1 + (0.05 * (0.5 - mouseY / window.innerHeight)); // smaller at top, bigger at bottom
+
+      // Map mouseX to horizontal rotation for 3D effect
+      const rotationY = (mouseX / window.innerWidth - 0.5) * 20;
+
+      wrapper.style.transform = `translate(-50%, calc(-50% + ${verticalOffset}px)) rotateY(${rotationY}deg) scale(${scaleFactor})`;
+    }
+
+    // Mouse movement
+    document.addEventListener('mousemove', (e) => {
+      updateTransform(e.clientX, e.clientY);
+    });
+
+    // Device tilt for mobile
+    window.addEventListener('deviceorientation', (event) => {
+      const x = (event.gamma / 90) * window.innerWidth / 2 + window.innerWidth/2; // map tilt to screen X
+      const y = (event.beta / 90) * window.innerHeight / 2 + window.innerHeight/2; // map tilt to screen Y
+      updateTransform(x, y);
+    });
+  </script>
+</body>
+</html>
